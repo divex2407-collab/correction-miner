@@ -1,0 +1,12 @@
+{
+  "name": "correction-miner",
+  "owner": { "name": "correction-miner contributors" },
+  "metadata": { "description": "correction-miner: turn repeated corrections into rules." },
+  "plugins": [
+    {
+      "name": "correction-miner",
+      "source": "./",
+      "description": "Find the corrections you repeat to Claude Code and turn each repeat into a rule. Local, zero tokens."
+    }
+  ]
+}

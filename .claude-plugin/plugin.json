@@ -1,0 +1,7 @@
+{
+  "name": "correction-miner",
+  "version": "0.1.0",
+  "description": "Find the corrections you repeat to Claude Code and turn each repeat into a rule. Local, zero tokens.",
+  "author": { "name": "correction-miner contributors" },
+  "license": "MIT"
+}
