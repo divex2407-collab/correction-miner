@@ -19,10 +19,10 @@ AUTOMATED = ("Background (from the session", "This session is being continued", 
 HEADLESS = ("sdk-cli", "sdk-py", "sdk-ts")   # entrypoint of `claude -p` and Agent SDK runs: scripts, not you
 MAX_TYPED = 1500                              # longer than this is a paste or a brief, not something you typed
 LISTY = re.compile(r"(?:^|\s)\d{1,2}[.)] +[A-Za-z]")  # 5+ numbered items = pasted lyrics, lists or scripts
-CUE = re.compile(r"(^|[.!?/]\s*)no\b|\b(don'?t|dont|do not) (like|want|need|do|put|make|use|show|call|say|add|touch)|"
+CUE = re.compile(r"(^|[.!?/]\s*)no\b|\b(don'?t|dont|do not) (like|do|put|make|use|show|call|say|add|touch)|"
                  r"\bstop\b|\bnever\b|\bremove\b|\bwrong\b|\bi (literally|already) (said|told)\b|told you|\bagain\b|annoying|\bhate\b|"
                  r"not (good|that|it|right|working)|(doesn'?t|isn'?t|aren'?t) (look|work|good|right|seem)|"
-                 r"\bfix (this|that|it)\b|\bno (it|its|it's|that)\b|why (are|did|is|do) (we|you|it|they)|"
+                 r"\bno (it|its|it's|that)\b|why (are|did|is|do) (we|you|it|they)|"
                  r"too (much|many|verbose|wordy)", re.I)
 STOP = set("""about after again also always another anything around because before being better could didnt doesnt
 dont every everything going into just know like literally looks make maybe more much need nothing other please
@@ -164,7 +164,8 @@ def main(argv=None):
         rows.append({"id": t["id"], "label": t["label"], "hits": n, "rule": note, "status": status})
     summary = {"window_days": a.days, "messages": len(msgs), "corrections": len(corr),
                "themes": {r["id"]: r["hits"] for r in rows if r["hits"]}, "gaps": gaps,
-               "candidates": [w for w, _ in clusters[:10]]}
+               "candidates": [w for w, _ in clusters[:10]],
+               "recent_corrections": [short(m[2], 160) for m in corr[-60:]]}
     if a.json:
         text = json.dumps(summary)
     else:

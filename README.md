@@ -29,7 +29,7 @@ Options: `--days N` (default 7), `--root DIR` (default `~/.claude/projects`), `-
 
 Themes file lookup: `--themes`, else `~/.claude/correction-miner/themes.json`, else `themes.json` next to the script, else `themes.example.json`. To start, copy the example to `~/.claude/correction-miner/themes.json` and edit it.
 
-The plugin also ships a skill. Ask Claude to "run correction miner": it runs the script and proposes one CLAUDE.md line per gap. It writes nothing until you approve a line.
+The plugin also ships a skill. Ask Claude to "run correction miner": it runs the script, drops messages that aren't really corrections, groups the rest by meaning, checks your CLAUDE.md for rules that already cover them, and proposes one line per repeat complaint with the messages it came from. The script costs zero tokens; the skill reads at most 60 short snippets. It writes nothing until you approve a line.
 
 ## Sample report
 
