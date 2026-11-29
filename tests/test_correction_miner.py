@@ -84,6 +84,24 @@ class T(unittest.TestCase):
         self.write([user("no, wrong", "2026-06-09T10:00:00Z")], raw=["{not json", "", "[1,2]", '{"type":"user","timestamp":"bad"}'])
         self.assertEqual(self.run_cli([])["corrections"], 1)
 
+    def test_h_pastes_headless_and_lists_ignored(self):
+        lyrics = "no stop " + " ".join(f"{i}. Line of a song" for i in range(1, 7))
+        headless = dict(user("no, wrong", "2026-06-09T10:00:00Z"), entrypoint="sdk-cli")
+        self.write([headless, user(lyrics, "2026-06-09T10:00:00Z"), user("x" * 1600 + " no wrong", "2026-06-09T10:00:00Z"),
+                    user("<pasted_content>no, stop, wrong</pasted_content>", "2026-06-09T10:00:00Z"),
+                    user("Task: no wrong", "2026-06-09T10:00:00Z")])
+        self.assertEqual(self.run_cli([])["messages"], 0)
+
+    def test_i_plain_i_said_is_not_a_correction(self):
+        self.write([user("I said I want 15,000 for the trip", "2026-06-09T10:00:00Z")])
+        self.assertEqual(self.run_cli([])["corrections"], 0)
+
+    def test_j_gap_quotes_real_examples(self):
+        self.two_hits()
+        g = self.run_cli([self.theme({})])["gaps"][0]
+        self.assertIn("stop adding sparkle", g["draft"])
+        self.assertEqual(len(g["examples"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

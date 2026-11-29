@@ -33,7 +33,7 @@ The plugin also ships a skill. Ask Claude to "run correction miner": it runs the
 
 ## Sample report
 
-Made from the synthetic test fixtures, not real data:
+Made from a small synthetic transcript, not real data:
 
 ```
 # Corrections (last 7 days)
@@ -55,7 +55,9 @@ Made from the synthetic test fixtures, not real data:
 
 ## Suggested rules (one line each, for your CLAUDE.md)
 
-- **Too verbose** (2): Never repeat this mistake: too verbose. If unsure, stop and ask.
+- **Too verbose** (2): Never repeat this mistake: too verbose. If unsure, stop and ask. (you said: "stop, wall of text again")
+  - "no, your reply is too long, keep it short"
+  - "stop, wall of text again"
 
 ## Candidate new themes (corrections that share a word, no theme yet)
 
@@ -73,7 +75,7 @@ A theme is an entry in `themes.json`:
 - `id`: short unique name.
 - `label`: shown in the report and used to draft the suggested rule.
 - `pattern`: case-insensitive regex tested against your message.
-- `needs_cue` (default true): count a hit only if the message also reads as a correction ("no", "stop", "again", "don't", "I said", "why did you" and similar). Set false for patterns that are corrections on their own.
+- `needs_cue` (default true): count a hit only if the message also reads as a correction ("no", "stop", "again", "don't", "I already said", "why did you" and similar). Set false for patterns that are corrections on their own.
 - `rule`: pointer to the rule that prevents it (below). Empty means no rule yet.
 
 See `themes.example.json` for eight starters.

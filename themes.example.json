@@ -1,11 +1,11 @@
 {
   "_doc": "pattern = case-insensitive regex on your own typed words. rule = how the miner checks a rule exists: {\"file\": path} | {\"grep\": text, \"in\": path} | {\"skill\": name}. needs_cue (default true) = count a hit only when the message also reads as a correction.",
   "themes": [
-    {"id": "overclaim", "label": "Claimed done without running tests", "pattern": "didn'?t (run|test)|never (ran|tested)|not (tested|verified)|says? (it'?s )?done but|actually (run|test)", "rule": {}},
-    {"id": "verbose", "label": "Too verbose", "pattern": "too (long|verbose|wordy)|shorter|be (brief|concise)|tl;?dr|wall of text", "rule": {}},
+    {"id": "overclaim", "label": "Claimed done without running tests", "pattern": "(didn'?t|did not|never) (you )?(run|ran|test|tested) (it|the|them|that)|not (tested|verified)|says? (it'?s )?done but|you said (it|it'?s|its) (done|works|working|passing)", "needs_cue": false, "rule": {}},
+    {"id": "verbose", "label": "Too verbose", "pattern": "too (verbose|wordy)|(reply|answer|message|response)s? (is |are )?too long|(be|keep it|make it) (brief|concise|shorter)|tl;?dr|wall of text", "rule": {}},
     {"id": "scope", "label": "Edited files I did not ask about", "pattern": "didn'?t ask (you )?(to|for)|unrelated (file|change)|why did you (change|edit|touch)|only (touch|change|edit)", "rule": {}},
     {"id": "abstraction", "label": "Added unrequested abstractions or dependencies", "pattern": "over-?engineer|too (complex|complicated)|unnecessary (abstraction|dependency|wrapper)|new (dependency|library|package)|keep it simple", "rule": {}},
-    {"id": "ignored-rule", "label": "Ignored a rule in CLAUDE.md", "pattern": "claude\\.md|i (already )?(told|said)|as i said|same (mistake|thing) again|we (already )?(discussed|agreed)", "rule": {}},
+    {"id": "ignored-rule", "label": "Ignored a rule in CLAUDE.md", "pattern": "(it'?s|is|was) in (the |your |my )?claude\\.md|i (already|literally) (told|said)|as i (said|told you)|told you (already|before|this)|same (mistake|thing) again|we (already )?(discussed|agreed)", "rule": {}},
     {"id": "tone", "label": "Wrong tone or em dashes in writing", "pattern": "em[- ]?dash|sounds? (like ai|robotic|corporate|fake)|too (formal|salesy)|\\bfluff\\b|buzzword", "rule": {}},
     {"id": "guessing", "label": "Guessed instead of checking", "pattern": "you (guessed|assumed|made (that|it) up)|don'?t guess|hallucinat|that (file|function|flag) (doesn'?t|does not) exist|check first", "rule": {}},
     {"id": "no-commit", "label": "Committed or pushed without being asked", "pattern": "don'?t (commit|push)|why did you (commit|push)|did not ask you to (commit|push)", "rule": {}}
