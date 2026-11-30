@@ -2,6 +2,33 @@
 
 Finds the corrections you repeat to Claude Code and checks that a rule exists for each one.
 
+## What it looks like
+
+Real output on a synthetic transcript of three typed messages, with the themes file cut to one theme:
+
+```
+$ python3 correction_miner.py --root /tmp/demo/projects --themes /tmp/demo/themes.json --days 7 --now 2026-06-10T12:00:00+00:00
+# Corrections (last 7 days)
+
+- Messages you typed: **3**
+- Corrections: **3**
+- Gaps (2+ hits, no live rule): **1**
+
+| Theme | Hits | Rule | Status |
+|---|---:|---|---|
+| Too verbose | 2 | no rule pointer | GAP |
+
+## Suggested rules (one line each, for your CLAUDE.md)
+
+- **Too verbose** (2): Never repeat this mistake: too verbose. If unsure, stop and ask. (you said: "stop, wall of text again")
+  - "no, your reply is too long, keep it short"
+  - "stop, wall of text again"
+
+## Candidate new themes (corrections that share a word, no theme yet)
+
+- none
+```
+
 ## Why
 
 When you correct Claude the same way twice, it should become a rule. Most people fix the mistake in the moment and never write the rule down, so the same correction comes back next week. correction-miner reads your recent sessions, groups your corrections into themes, and lists the themes that have no rule behind them.
@@ -31,38 +58,6 @@ Themes file lookup: `--themes`, else `~/.claude/correction-miner/themes.json`, e
 
 The plugin also ships a skill. Ask Claude to "run correction miner": it runs the script, drops messages that aren't really corrections, groups the rest by meaning, checks your CLAUDE.md for rules that already cover them, and proposes one line per repeat complaint with the messages it came from. The script costs zero tokens; the skill reads at most 60 short snippets. It writes nothing until you approve a line.
 
-## Sample report
-
-Made from a small synthetic transcript, not real data:
-
-```
-# Corrections (last 7 days)
-
-- Messages you typed: **7**
-- Corrections: **6**
-- Gaps (2+ hits, no live rule): **1**
-
-| Theme | Hits | Rule | Status |
-|---|---:|---|---|
-| Too verbose | 2 | no rule pointer | GAP |
-| Claimed done without running tests | 1 | no rule pointer | no rule |
-| Edited files I did not ask about | 1 | no rule pointer | no rule |
-| Added unrequested abstractions or dependencies | 0 | no rule pointer | no rule |
-| Ignored a rule in CLAUDE.md | 0 | no rule pointer | no rule |
-| Wrong tone or em dashes in writing | 0 | no rule pointer | no rule |
-| Guessed instead of checking | 0 | no rule pointer | no rule |
-| Committed or pushed without being asked | 0 | no rule pointer | no rule |
-
-## Suggested rules (one line each, for your CLAUDE.md)
-
-- **Too verbose** (2): Never repeat this mistake: too verbose. If unsure, stop and ask. (you said: "stop, wall of text again")
-  - "no, your reply is too long, keep it short"
-  - "stop, wall of text again"
-
-## Candidate new themes (corrections that share a word, no theme yet)
-
-- **confetti** (2): "no, remove the confetti" | "stop the confetti please"
-```
 
 ## How to write themes
 
